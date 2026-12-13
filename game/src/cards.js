@@ -1,0 +1,36 @@
+// 30 unique cards. Effects are interpreted by combat.js.
+export const CARDS=[
+{id:'strike',name:'Strike',cost:1,rarity:'starter',type:'attack',art:'⚔️',text:'Deal 6 damage.',damage:6},
+{id:'defend',name:'Defend',cost:1,rarity:'starter',type:'skill',art:'🛡️',text:'Gain 5 Block.',block:5},
+{id:'splash',name:'Splash',cost:0,rarity:'common',type:'attack',art:'💦',text:'Deal 3 damage. Draw 1.',damage:3,draw:1},
+{id:'current',name:'Ride the Current',cost:1,rarity:'common',type:'skill',art:'🌊',text:'Gain 6 Block. Draw 1.',block:6,draw:1},
+{id:'harpoon',name:'Harpoon',cost:2,rarity:'common',type:'attack',art:'🔱',text:'Deal 13 damage.',damage:13},
+{id:'leak',name:'Spring a Leak',cost:1,rarity:'common',type:'skill',art:'🕳️',text:'Apply 4 Poison.',poison:4},
+{id:'sandbag',name:'Sandbags',cost:1,rarity:'common',type:'skill',art:'🧱',text:'Gain 9 Block.',block:9},
+{id:'undertow',name:'Undertow',cost:1,rarity:'common',type:'attack',art:'🌀',text:'Deal 5. Apply 1 Vulnerable.',damage:5,vulnerable:1},
+{id:'bucket',name:'Bucket Brigade',cost:0,rarity:'common',type:'skill',art:'🪣',text:'Gain 1 Energy.',energy:1},
+{id:'rain',name:'Cold Rain',cost:1,rarity:'common',type:'attack',art:'🌧️',text:'Deal 4 to ALL enemies.',damageAll:4},
+{id:'pump',name:'Bilge Pump',cost:1,rarity:'uncommon',type:'skill',art:'⚙️',text:'Lower Water by 3. Gain 5 Block.',block:5,lowerWater:3},
+{id:'surge',name:'Surge',cost:2,rarity:'uncommon',type:'attack',art:'🌊',text:'Deal 8 + Water damage.',damage:8,waterDamage:1},
+{id:'drown',name:'Hold Under',cost:2,rarity:'uncommon',type:'attack',art:'🫧',text:'Deal 10. Apply 6 Poison.',damage:10,poison:6},
+{id:'raft',name:'Driftwood Raft',cost:1,rarity:'uncommon',type:'skill',art:'🪵',text:'Gain 7 Block. Heal 3.',block:7,heal:3},
+{id:'net',name:'Fishing Net',cost:1,rarity:'uncommon',type:'skill',art:'🕸️',text:'Apply 2 Weak and 1 Vulnerable.',weak:2,vulnerable:1},
+{id:'oar',name:'Oar Smack',cost:1,rarity:'common',type:'attack',art:'🚣',text:'Deal 7 damage.',damage:7},
+{id:'tidecall',name:'Tidecall',cost:1,rarity:'uncommon',type:'power',art:'🐚',text:'Gain 2 Strength.',strength:2},
+{id:'deepbreath',name:'Deep Breath',cost:0,rarity:'uncommon',type:'skill',art:'😮‍💨',text:'Draw 2 cards.',draw:2},
+{id:'whirlpool',name:'Whirlpool',cost:2,rarity:'rare',type:'attack',art:'🌪️',text:'Deal 9 to ALL. Apply 1 Vulnerable to all.',damageAll:9,vulnerableAll:1},
+{id:'leviathan',name:'Leviathan Wake',cost:3,rarity:'rare',type:'attack',art:'🐋',text:'Deal 22 + Water damage.',damage:22,waterDamage:1},
+{id:'ark',name:'Build an Ark',cost:2,rarity:'rare',type:'skill',art:'⛵',text:'Gain 16 Block. Heal 6.',block:16,heal:6},
+{id:'floodgate',name:'Open the Floodgate',cost:1,rarity:'rare',type:'skill',art:'🚪',text:'Raise Water by 4. Gain 2 Energy. Draw 2.',raiseWater:4,energy:2,draw:2},
+{id:'eel',name:'Electric Eel',cost:1,rarity:'uncommon',type:'attack',art:'⚡',text:'Deal 6. If Water ≥5, deal 6 more.',damage:6,bonusAtWater:5,bonusDamage:6},
+{id:'anchor',name:'Drop Anchor',cost:2,rarity:'uncommon',type:'attack',art:'⚓',text:'Deal 14. Gain 6 Block.',damage:14,block:6},
+{id:'lantern',name:'Storm Lantern',cost:1,rarity:'common',type:'skill',art:'🏮',text:'Draw 2. Gain 3 Block.',draw:2,block:3},
+{id:'salvage',name:'Salvage',cost:0,rarity:'uncommon',type:'skill',art:'💰',text:'Gain 12 Gold. Draw 1.',gold:12,draw:1},
+{id:'barnacles',name:'Barnacle Armor',cost:1,rarity:'uncommon',type:'power',art:'🐚',text:'Gain 8 Block. Gain 1 Strength.',block:8,strength:1},
+{id:'maelstrom',name:'Maelstrom',cost:2,rarity:'rare',type:'attack',art:'🌀',text:'Deal 5 three times.',hits:3,damage:5},
+{id:'lifering',name:'Life Ring',cost:0,rarity:'common',type:'skill',art:'🛟',text:'Heal 5. Exhausts in spirit: once per fight is enough.',heal:5},
+{id:'tsunami',name:'Tsunami',cost:3,rarity:'rare',type:'attack',art:'🌊',text:'Deal 16 to ALL enemies.',damageAll:16},
+];
+export const byId=id=>CARDS.find(c=>c.id===id);
+export const STARTER_DECK=['strike','strike','strike','strike','defend','defend','defend','defend','splash','current'];
+export const rewardPool=()=>CARDS.filter(c=>c.rarity!=='starter');
